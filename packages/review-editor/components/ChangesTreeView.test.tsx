@@ -379,6 +379,21 @@ describe.skipIf(!hasDom)('The Changes tree on Pierre trees', () => {
     await act(async () => row(el, other).click());
     expect(opened.at(-1)).toBe(1);
   });
+
+  test('collapsing Code stays collapsed when selecting a file under Docs and across path refreshes', async () => {
+    const files = [file('src/nested/app.ts'), file('docs/guide.md'), file('docs/readme.md')];
+    const el = await mount(<Tree groupByKind files={files} activeFileIndex={0} />);
+    expect(row(el, 'Code/').getAttribute('aria-expanded')).toBe('true');
+    await act(async () => row(el, 'Code/').click());
+    expect(row(el, 'Code/').getAttribute('aria-expanded')).toBe('false');
+
+    // Selecting a Docs file and changing viewed/hidden files must not re-expand Code.
+    await rerender(<Tree groupByKind files={files} activeFileIndex={1} viewedFiles={new Set(['docs/guide.md'])} />);
+    expect(row(el, 'Code/').getAttribute('aria-expanded')).toBe('false');
+
+    await rerender(<Tree groupByKind files={files} activeFileIndex={2} viewedFiles={new Set(['docs/guide.md'])} hideViewedFiles />);
+    expect(row(el, 'Code/').getAttribute('aria-expanded')).toBe('false');
+  });
 });
 
 

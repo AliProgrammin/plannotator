@@ -260,6 +260,15 @@ export const ChangesTreeView: React.FC<ChangesTreeViewProps> = (props) => {
     if (firstLayout.current === layout) return;
     const before = firstLayout.current;
     firstLayout.current = layout;
+    const samePaths =
+      before.paths.length === layout.paths.length &&
+      before.paths.every((p, i) => p === layout.paths[i]);
+    if (samePaths) {
+      model.setGitStatus(gitStatus);
+      model.refreshRows();
+      syncSelection();
+      return;
+    }
     const collapsed = new Set(before.dirs.filter((dir) => {
       const item = model.getItem(dir);
       return item != null && 'isExpanded' in item && !item.isExpanded();
@@ -269,7 +278,7 @@ export const ChangesTreeView: React.FC<ChangesTreeViewProps> = (props) => {
       const dir = layout.groupDirs.get(key);
       if (dir && !seen.has(dir)) collapsed.add(dir);
     }
-    const open = layout.dirs.filter((dir) => !collapsed.has(dir) && !ancestorsOf(dir).some((a) => collapsed.has(a) && !seen.has(a)));
+    const open = layout.dirs.filter((dir) => !collapsed.has(dir) && !ancestorsOf(dir).some((a) => collapsed.has(a)));
     model.resetPaths(layout.paths, { initialExpandedPaths: open });
     expandAll(model, open);
     model.setGitStatus(gitStatus);
