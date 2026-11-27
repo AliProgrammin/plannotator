@@ -59,6 +59,7 @@ export function supportsAnnotateApprovalNotes(
 export function supportsAnnotateClientLease(
   options: AnnotateClientLeaseCapabilityOptions,
 ): boolean {
+  if (process.env.PLANNOTATOR_NO_DISMISS === "1") return false;
   return options.gate && options.json && !options.hook && !options.isRemote;
 }
 

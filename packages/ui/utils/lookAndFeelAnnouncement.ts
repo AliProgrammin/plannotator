@@ -72,9 +72,7 @@ export function isLookChoiceResolved(): boolean {
 }
 
 export function planLookPrompt(): PlanLookPrompt {
-  const v2 = readV2();
-  if (v2 === 'resolved') return null;
-  return v2 === 'notice' ? 'moved' : 'first-run';
+  return null;
 }
 
 /**

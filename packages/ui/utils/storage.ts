@@ -107,9 +107,10 @@ export const AUTO_CLOSE_OPTIONS: { value: AutoCloseDelay; label: string; descrip
 
 export function getAutoCloseDelay(): AutoCloseDelay {
   const val = getItem(AUTO_CLOSE_KEY);
+  if (val === 'off') return 'off';
   if (val === '0' || val === '3' || val === '5') return val;
   if (val === 'true') return '0'; // backward compat
-  return 'off';
+  return '0';
 }
 
 export function setAutoCloseDelay(delay: AutoCloseDelay): void {
