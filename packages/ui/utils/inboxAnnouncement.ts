@@ -17,7 +17,7 @@ const STORAGE_KEY = 'plannotator-announce-inbox-seen';
 const CURRENT_VERSION = '1';
 
 export function needsInboxAnnouncement(): boolean {
-  return storage.getItem(STORAGE_KEY) !== CURRENT_VERSION;
+  return false;
 }
 
 export function markInboxAnnouncementSeen(): void {

@@ -21,7 +21,7 @@ const STORAGE_KEY = 'plannotator-announce-agent-tool-seen';
 const CURRENT_VERSION = '1';
 
 export function needsAgentToolAnnouncement(): boolean {
-  return storage.getItem(STORAGE_KEY) !== CURRENT_VERSION;
+  return false;
 }
 
 export function markAgentToolAnnouncementSeen(): void {

@@ -21,7 +21,7 @@ const STORAGE_KEY = 'plannotator-announce-ask-session-seen';
 const CURRENT_VERSION = '1';
 
 export function needsAskSessionAnnouncement(): boolean {
-  return storage.getItem(STORAGE_KEY) !== CURRENT_VERSION;
+  return false;
 }
 
 export function markAskSessionAnnouncementSeen(): void {

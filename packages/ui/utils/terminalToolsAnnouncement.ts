@@ -13,7 +13,7 @@ const STORAGE_KEY = 'plannotator-announce-tui-herdr-seen';
 const CURRENT_VERSION = '1';
 
 export function needsTerminalToolsAnnouncement(): boolean {
-  return storage.getItem(STORAGE_KEY) !== CURRENT_VERSION;
+  return false;
 }
 
 export function markTerminalToolsAnnouncementSeen(): void {
